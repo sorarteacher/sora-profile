@@ -107,10 +107,10 @@ section[hidden]{display:none}
 
 /* awards */
 .awards{background:#fff0d6;color:#3a3550}
-.award-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.award-list li{background:#fff;border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
-.award-list b{font-family:var(--serif);font-size:30px;font-weight:800;color:#e08aa8;line-height:1}
-.award-list span{font-weight:600;font-size:16.5px}
+.award-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.award-list li{background:#fff;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.award-list b{font-family:var(--serif);font-size:19px;font-weight:800;color:#e08aa8;line-height:1}
+.award-list span{font-weight:600;font-size:14px;line-height:1.45}
 
 /* activities */
 .act-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,52px)}
