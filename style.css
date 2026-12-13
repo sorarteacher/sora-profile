@@ -157,3 +157,14 @@ button.btn{font:inherit;cursor:pointer;background:none}
 .book-list small{display:block;margin-top:3px;color:var(--soft);font-size:14px}
 .lec-line{margin:0 0 3px;font-weight:600}
 .lec-label{display:inline-block;min-width:52px;margin-right:10px;font-size:12.5px;font-weight:800;color:#c2607a;background:#ffe9ef;border-radius:99px;padding:2px 9px;text-align:center;vertical-align:1px}
+
+/* 강의 카드 (예쁘게) */
+.lectures{background:#fffaf3}
+.year{border-top:0;padding:34px 0 6px}
+.year:last-child{border-bottom:0}
+.year>div:last-child{display:grid;gap:14px}
+.lec{display:block;background:#fff;border:1px solid #f3e7d7;border-left:5px solid #f2c4ce;border-radius:18px;padding:18px 20px;box-shadow:0 6px 18px rgba(194,140,90,.08)}
+.lec time{display:block;margin-bottom:6px}
+.lec-line{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:baseline;margin:0;padding:5px 0;font-weight:600}
+.lec-line+.lec-line{border-top:1px dashed #f6ead9}
+.lec-label{min-width:0;margin:0;background:none;padding:0;border-radius:0;text-align:left;font-size:12px;letter-spacing:.06em;color:#b08bb0}
