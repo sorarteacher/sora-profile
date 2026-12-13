@@ -168,3 +168,5 @@ button.btn{font:inherit;cursor:pointer;background:none}
 .lec-line{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:baseline;margin:0;padding:5px 0;font-weight:600}
 .lec-line+.lec-line{border-top:1px dashed #f6ead9}
 .lec-label{min-width:0;margin:0;background:none;padding:0;border-radius:0;text-align:left;font-size:12px;letter-spacing:.06em;color:#b08bb0}
+.lectures{color:#3a3550}
+.lec{color:#3a3550}
