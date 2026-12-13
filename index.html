@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미술 교사 강사 프로필</title>
+<meta name="claude:search" content="미술 교사의 연수·강의 섭외용 강사 프로필 페이지입니다. 강의 이력을 연도별로 보여 주고, 출간한 책을 색색의 표지로, 표창과 교육 활동을 정리하며, 맨 아래에 섭외 문의 연락처가 있습니다. 코발트 블루 바탕에 노랑·코랄·민트 도형이 어우러진 컷아웃 콜라주 느낌의 디자인입니다.">
+<meta name="description" content="연수·강의 섭외를 위한 미술 교사 강사 프로필">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#top" id="markName">프로필</a>
+  <nav class="scroll" id="nav"></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="roles" id="roles"></p>
+        <h1 id="name">불러오는 중…</h1>
+        <p class="tagline" id="tagline"></p>
+        <ul class="stats" id="stats"></ul>
+        <div class="cta">
+          <a class="btn yellow" href="#contact">섭외 문의하기</a>
+          <a class="btn line" href="#lectures">강의 이력 보기</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 520 560" class="collage">
+          <circle cx="360" cy="150" r="128" fill="#ffcc33"/>
+          <path d="M40 470 a150 150 0 0 1 300 0 z" fill="#ff6b6b"/>
+          <path d="M430 330 C520 380 500 520 400 540 C330 470 360 380 430 330 Z" fill="#3ec7a6"/>
+          <path d="M70 120 q40 -60 80 0 t80 0 t80 0" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="96" cy="300" r="12" fill="#ffb3c7"/><circle cx="132" cy="330" r="8" fill="#ffcc33"/><circle cx="80" cy="352" r="6" fill="#fff"/>
+          <rect x="430" y="60" width="46" height="46" rx="6" transform="rotate(18 453 83)" fill="#ffb3c7"/>
+        </svg>
+        <figure class="arch" id="arch"><span>사진이 들어갈 자리</span></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" hidden>
+    <div class="wrap two">
+      <div>
+        <h2>소개</h2>
+        <p class="intro" id="intro"></p>
+      </div>
+      <div>
+        <div id="interestBox" hidden><h3>관심 분야</h3><ul class="chips" id="interests"></ul></div>
+        <div id="topicBox" hidden><h3>다뤄 온 강의 주제</h3><ul class="chips topics" id="topics"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lectures" id="lectures" hidden>
+    <div class="wrap">
+      <h2>강의·연수 <em id="lecCount"></em></h2>
+      <div id="years"></div>
+    </div>
+  </section>
+
+  <section class="books" id="books" hidden>
+    <div class="wrap">
+      <h2 id="bookTitle">출간</h2>
+      <div class="shelf" id="shelf"></div>
+      <div class="blurbs" id="blurbs" hidden><h3 id="blurbTitle">추천사</h3><ul id="blurbList"></ul></div>
+    </div>
+  </section>
+
+  <section class="awards" id="awards" hidden>
+    <div class="wrap">
+      <h2 id="awardTitle">표창</h2>
+      <ol class="award-list" id="awardList"></ol>
+    </div>
+  </section>
+
+  <section class="acts" id="acts" hidden>
+    <div class="wrap">
+      <h2>활동</h2>
+      <div class="act-grid" id="actGrid"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap two">
+      <div>
+        <h2>섭외 문의</h2>
+        <p id="contactNote"></p>
+      </div>
+      <div class="contact-box" id="contactBox"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+<p class="notice" id="notice" hidden></p>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
