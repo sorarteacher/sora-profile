@@ -141,12 +141,15 @@ function render(basicRows, career, lectures) {
   if (books.length) {
     $("bookTitle").textContent = BOOK;
     // 실제 표지가 있는 책만 이미지로, 웹 출간은 이름만 보여요.
-    const COVERS = [["미술 수업의 공식", "book-formula.jpg"], ["가이드북", "book-guide.jpg"]];
+    const COVERS = [
+      ["미술 수업의 공식", "book-formula.jpg", "https://product.kyobobook.co.kr/detail/S000220342520"],
+      ["가이드북", "book-guide.jpg", "https://product.kyobobook.co.kr/detail/S000201311622"]
+    ];
     $("shelf").innerHTML = books.map(r => {
       const t = r["내용"], title = (t.split(/\s*[(（]/)[0] || t).replace(/[『』]/g, "").trim();
       const hit = COVERS.find(([k]) => title.includes(k));
       const cover = hit
-        ? `<img class="cover-img" src="${hit[1]}" alt="${esc(title)} 표지" loading="lazy">`
+        ? `<a href="${hit[2]}" target="_blank" rel="noopener" aria-label="${esc(title)} 교보문고 상품 페이지"><img class="cover-img" src="${hit[1]}" alt="${esc(title)} 표지" loading="lazy"></a>`
         : `<div class="cover web"><b>${esc(title)}</b></div>`;
       return `<article class="book">${cover}<p>${esc(tidyDate(r["날짜"]))} · ${esc(t)}</p></article>`;
     }).join("");
