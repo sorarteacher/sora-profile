@@ -133,7 +133,7 @@ function render(basicRows, career, lectures) {
       <div class="year"><div class="year-n">${esc(y)}</div><div>${rows.map(r => {
         const d = shortDate(r["날짜"]);
         const line = (label, v) => v ? `<p class="lec-line"><span class="lec-label">${label}</span>${esc(v)}</p>` : "";
-        return `<div class="lec"><time>${esc(d === y ? "" : d)}${isFuture(r["날짜"]) ? ` <span class="soon">예정</span>` : ""}</time><div>${line("연수명", r["연수명"])}${line("강의명", r["강의명"])}${line("주관", r["주관"])}</div></div>`;
+        return `<div class="lec"><time>${isFuture(r["날짜"]) ? `<span class="soon">예정</span>` : ""}</time><div>${line("강의날짜", tidyDate(r["날짜"]))}${line("연수명", r["연수명"])}${line("강의명", r["강의명"])}${line("주관", r["주관"])}</div></div>`;
       }).join("")}</div></div>`).join("");
     $("lectures").hidden = false;
   }
