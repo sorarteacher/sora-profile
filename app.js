@@ -137,21 +137,29 @@ function render(basicRows, career, lectures) {
     $("lectures").hidden = false;
   }
 
-  // 출간 (책 표지) + 추천사
+  // 학력
+  const edu = groups.get("학력") || [];
+  if (edu.length) {
+    $("eduList").innerHTML = edu.map(r => `<li><b>${esc(tidyDate(r["날짜"]))}</b><span>${esc(r["내용"])}</span></li>`).join("");
+    $("edu").hidden = false;
+  }
+
+  // 출간: 이미지 없이 번호 목록으로. 종이책은 교보문고로 연결, 웹 출간은 이름만.
   if (books.length) {
     $("bookTitle").textContent = BOOK;
-    // 실제 표지가 있는 책만 이미지로, 웹 출간은 이름만 보여요.
-    const COVERS = [
-      ["미술 수업의 공식", "book-formula.jpg", "https://product.kyobobook.co.kr/detail/S000220342520"],
-      ["가이드북", "book-guide.jpg", "https://product.kyobobook.co.kr/detail/S000201311622"]
+    const LINKS = [
+      ["미술 수업의 공식", "https://product.kyobobook.co.kr/detail/S000220342520"],
+      ["가이드북", "https://product.kyobobook.co.kr/detail/S000201311622"]
     ];
-    $("shelf").innerHTML = books.map(r => {
+    const rank = r => { const i = LINKS.findIndex(([k]) => r["내용"].includes(k)); return i < 0 ? LINKS.length : i; };
+    const ordered = [...books].sort((a, b) => rank(a) - rank(b));
+    $("shelf").innerHTML = ordered.map((r, i) => {
       const t = r["내용"], title = (t.split(/\s*[(（]/)[0] || t).replace(/[『』]/g, "").trim();
-      const hit = COVERS.find(([k]) => title.includes(k));
-      const cover = hit
-        ? `<a href="${hit[2]}" target="_blank" rel="noopener" aria-label="${esc(title)} 교보문고 상품 페이지"><img class="cover-img" src="${hit[1]}" alt="${esc(title)} 표지" loading="lazy"></a>`
-        : `<div class="cover web"><b>${esc(title)}</b></div>`;
-      return `<article class="book">${cover}<p>${esc(tidyDate(r["날짜"]))} · ${esc(t)}</p></article>`;
+      const hit = LINKS.find(([k]) => title.includes(k));
+      const name = hit
+        ? `<a href="${hit[1]}" target="_blank" rel="noopener">${esc(title)} <span class="ext">교보문고 ↗</span></a>`
+        : esc(title);
+      return `<li><span class="book-no">${i + 1}.</span><div><b>${name}</b><small>${esc(tidyDate(r["날짜"]))} · ${esc(t)}</small></div></li>`;
     }).join("");
     $("books").hidden = false;
   }
@@ -170,8 +178,8 @@ function render(basicRows, career, lectures) {
   }
 
   // 그 밖의 분류 → 활동
-  const dots = ["#ff6b6b", "#3ec7a6", "#ffcc33", "#2340d6", "#ffb3c7"];
-  const rest = [...groups].filter(([k]) => ![BOOK, BLURB, AWARD].includes(k));
+  const dots = ["#f2a7bb", "#8fd0b8", "#f5cf8a", "#aebdf2", "#d3bdf2"];
+  const rest = [...groups].filter(([k]) => ![BOOK, BLURB, AWARD, "학력"].includes(k));
   if (rest.length) {
     $("actGrid").innerHTML = rest.map(([k, rows], i) => `
       <div class="act" style="--dot:${dots[i % dots.length]}"><h3>${esc(k)}</h3><ul>${rows.map(r =>
@@ -189,7 +197,7 @@ function render(basicRows, career, lectures) {
   $("contactBox").innerHTML = rows.join("") || `<div class="contact-row"><b>안내</b><span>섭외 문의 연락처는 준비 중이에요.</span></div>`;
 
   // 위쪽 메뉴
-  const nav = [["lectures", "강의"], ["books", BOOK], ["awards", AWARD], ["acts", "활동"], ["contact", "문의"]]
+  const nav = [["edu", "학력"], ["books", BOOK], ["awards", AWARD], ["acts", "교육활동"], ["lectures", "강의"], ["contact", "문의"]]
     .filter(([id]) => !$(id).hidden);
   $("nav").innerHTML = nav.map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join("");
 }
