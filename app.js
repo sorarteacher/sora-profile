@@ -108,7 +108,7 @@ function render(basicRows, career, lectures) {
   });
   groups.forEach(rows => newestFirst(rows));
   const books = groups.get(BOOK) || [], blurbs = groups.get(BLURB) || [], awards = groups.get(AWARD) || [];
-  const lecs = newestFirst(lectures.filter(r => r["강의"]));
+  const lecs = newestFirst(lectures.filter(r => r["연수명"] || r["강의명"]));
 
   // 숫자 요약
   const stats = [[lecs.length, "주요 강의"], [books.length, BOOK], [awards.length, AWARD]].filter(s => s[0]);
@@ -116,7 +116,7 @@ function render(basicRows, career, lectures) {
 
   // 소개 · 관심 분야 · 강의 주제
   const interests = split(B["관심분야"]);
-  const topics = [...new Set(lecs.map(r => (r["강의주제"] || "").trim()).filter(Boolean))];
+  const topics = [...new Set(lecs.map(r => (r["강의명"] || "").trim()).filter(Boolean))].slice(0, 6);
   $("intro").textContent = B["소개"] || "";
   $("interests").innerHTML = interests.map(x => `<li>${esc(x)}</li>`).join("");
   $("topics").innerHTML = topics.map(x => `<li>${esc(x)}</li>`).join("");
@@ -132,7 +132,8 @@ function render(basicRows, career, lectures) {
     $("years").innerHTML = [...byYear].map(([y, rows]) => `
       <div class="year"><div class="year-n">${esc(y)}</div><div>${rows.map(r => {
         const d = shortDate(r["날짜"]);
-        return `<div class="lec"><time>${esc(d === y ? "" : d)}</time><div><p>${isFuture(r["날짜"]) ? `<span class="soon">예정</span>` : ""}${esc(r["강의"])}</p>${r["강의주제"] ? `<span class="topic">강의주제 · ${esc(r["강의주제"])}</span>` : ""}</div></div>`;
+        const line = (label, v) => v ? `<p class="lec-line"><span class="lec-label">${label}</span>${esc(v)}</p>` : "";
+        return `<div class="lec"><time>${esc(d === y ? "" : d)}${isFuture(r["날짜"]) ? ` <span class="soon">예정</span>` : ""}</time><div>${line("연수명", r["연수명"])}${line("강의명", r["강의명"])}${line("주관", r["주관"])}</div></div>`;
       }).join("")}</div></div>`).join("");
     $("lectures").hidden = false;
   }
