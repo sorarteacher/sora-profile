@@ -137,13 +137,6 @@ function render(basicRows, career, lectures) {
     $("lectures").hidden = false;
   }
 
-  // 학력
-  const edu = groups.get("학력") || [];
-  if (edu.length) {
-    $("eduList").innerHTML = edu.map(r => `<li><b>${esc(tidyDate(r["날짜"]))}</b><span>${esc(r["내용"])}</span></li>`).join("");
-    $("edu").hidden = false;
-  }
-
   // 출간: 이미지 없이 번호 목록으로. 종이책은 교보문고로 연결, 웹 출간은 이름만.
   if (books.length) {
     $("bookTitle").textContent = BOOK;
@@ -179,7 +172,8 @@ function render(basicRows, career, lectures) {
 
   // 그 밖의 분류 → 활동
   const dots = ["#f2a7bb", "#8fd0b8", "#f5cf8a", "#aebdf2", "#d3bdf2"];
-  const rest = [...groups].filter(([k]) => ![BOOK, BLURB, AWARD, "학력"].includes(k));
+  const rest = [...groups].filter(([k]) => ![BOOK, BLURB, AWARD].includes(k))
+    .sort(([a], [b]) => (a === "학력" ? -1 : b === "학력" ? 1 : 0));
   if (rest.length) {
     $("actGrid").innerHTML = rest.map(([k, rows], i) => `
       <div class="act" style="--dot:${dots[i % dots.length]}"><h3>${esc(k)}</h3><ul>${rows.map(r =>
@@ -197,7 +191,7 @@ function render(basicRows, career, lectures) {
   $("contactBox").innerHTML = rows.join("") || `<div class="contact-row"><b>안내</b><span>섭외 문의 연락처는 준비 중이에요.</span></div>`;
 
   // 위쪽 메뉴
-  const nav = [["edu", "학력"], ["books", BOOK], ["awards", AWARD], ["acts", "교육활동"], ["lectures", "강의"], ["contact", "문의"]]
+  const nav = [["books", BOOK], ["awards", AWARD], ["acts", "교육활동"], ["lectures", "강의"], ["contact", "문의"]]
     .filter(([id]) => !$(id).hidden);
   $("nav").innerHTML = nav.map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join("");
 }
