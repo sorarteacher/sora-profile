@@ -183,10 +183,11 @@ function render(basicRows, career, lectures) {
 
   // 섭외 문의
   $("contactNote").textContent = B["문의안내"] || "연수·강의 섭외는 아래 연락처로 문의해 주세요.";
-  const mail = B["이메일"], tel = B["전화"], link = B["신청링크"];
+  const mail = B["이메일"], tel = B["전화"], link = B["신청링크"], insta = (B["인스타그램"] || "").trim();
   const rows = [];
   if (mail) rows.push(`<div class="contact-row"><b>이메일</b>${mail.includes("@") ? `<a href="mailto:${esc(mail)}">${esc(mail)}</a>` : `<span>${esc(mail)}</span>`}</div>`);
   if (tel) rows.push(`<div class="contact-row"><b>전화</b><span>${esc(tel)}</span></div>`);
+  if (insta) { const handle = insta.replace(/^@/, ""); rows.push(`<div class="contact-row"><b>인스타그램</b><a href="https://www.instagram.com/${esc(handle)}/" target="_blank" rel="noopener">@${esc(handle)}</a></div>`); }
   if (link && isHttp(link)) rows.push(`<a class="btn ink" href="${esc(link)}" target="_blank" rel="noopener">섭외 신청서 작성하기</a>`);
   $("contactBox").innerHTML = rows.join("") || `<div class="contact-row"><b>안내</b><span>섭외 문의 연락처는 준비 중이에요.</span></div>`;
 
