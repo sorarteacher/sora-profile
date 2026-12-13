@@ -87,7 +87,7 @@ section[hidden]{display:none}
 
 /* books */
 .books{background:linear-gradient(165deg,#c3cff7,#b9c6f5 60%,#cdbff2);color:#3a3550}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,155px));gap:clamp(18px,3vw,32px)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,120px));gap:clamp(18px,3vw,32px)}
 .book{display:flex;flex-direction:column;gap:14px}
 .cover{position:relative;aspect-ratio:3/4;border-radius:4px 14px 14px 4px;padding:22px 20px 20px 30px;display:flex;flex-direction:column;justify-content:space-between;color:#15172b;box-shadow:8px 10px 0 rgba(0,0,0,.18);overflow:hidden;transition:transform .2s}
 .cover:hover{transform:rotate(-2deg) translateY(-4px)}
@@ -99,7 +99,7 @@ section[hidden]{display:none}
 .book p{margin:0;font-size:14px;line-height:1.55;opacity:.92}
 .cover-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px 14px 14px 4px;box-shadow:8px 10px 0 rgba(0,0,0,.18);background:#fff;transition:transform .2s}
 .cover-img:hover{transform:rotate(-2deg) translateY(-4px)}
-.cover.web{background:rgba(255,255,255,.55);color:#3a3550;border:1.5px dashed rgba(58,53,80,.35);box-shadow:none;justify-content:center}
+.cover.web{background:transparent;color:#3a3550;border:0;box-shadow:none;padding:10px 4px;box-shadow:none;justify-content:center}
 .cover.web::before,.cover.web::after{display:none}
 .blurbs{margin-top:56px;padding-top:32px;border-top:1px solid rgba(58,53,80,.2)}
 .blurbs li{padding:10px 0;font-size:16px}
