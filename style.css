@@ -97,6 +97,10 @@ section[hidden]{display:none}
 .cover small{font-weight:700;font-size:14px;position:relative;z-index:1}
 .c0{background:var(--yellow)}.c1{background:var(--coral)}.c2{background:var(--mint)}.c3{background:var(--pink)}.c4{background:#fff}
 .book p{margin:0;font-size:15px;line-height:1.55;opacity:.92}
+.cover-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px 14px 14px 4px;box-shadow:8px 10px 0 rgba(0,0,0,.18);background:#fff;transition:transform .2s}
+.cover-img:hover{transform:rotate(-2deg) translateY(-4px)}
+.cover.web{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);box-shadow:none;justify-content:center}
+.cover.web::before,.cover.web::after{display:none}
 .blurbs{margin-top:56px;padding-top:32px;border-top:1px solid rgba(255,255,255,.3)}
 .blurbs li{padding:10px 0;font-size:16px}
 .blurbs li b{color:var(--yellow);margin-right:12px;font-family:var(--serif)}

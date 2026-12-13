@@ -140,9 +140,15 @@ function render(basicRows, career, lectures) {
   // 출간 (책 표지) + 추천사
   if (books.length) {
     $("bookTitle").textContent = BOOK;
-    $("shelf").innerHTML = books.map((r, i) => {
-      const t = r["내용"], title = t.split(/\s*[(（]/)[0] || t;
-      return `<article class="book"><div class="cover c${i % 5}"><b>${esc(title)}</b><small>${esc(tidyDate(r["날짜"]))}</small></div><p>${esc(t)}</p></article>`;
+    // 실제 표지가 있는 책만 이미지로, 웹 출간은 이름만 보여요.
+    const COVERS = [["미술 수업의 공식", "book-formula.jpg"], ["가이드북", "book-guide.jpg"]];
+    $("shelf").innerHTML = books.map(r => {
+      const t = r["내용"], title = (t.split(/\s*[(（]/)[0] || t).replace(/[『』]/g, "").trim();
+      const hit = COVERS.find(([k]) => title.includes(k));
+      const cover = hit
+        ? `<img class="cover-img" src="${hit[1]}" alt="${esc(title)} 표지" loading="lazy">`
+        : `<div class="cover web"><b>${esc(title)}</b></div>`;
+      return `<article class="book">${cover}<p>${esc(tidyDate(r["날짜"]))} · ${esc(t)}</p></article>`;
     }).join("");
     $("books").hidden = false;
   }
