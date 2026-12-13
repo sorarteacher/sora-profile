@@ -129,3 +129,17 @@ section[hidden]{display:none}
 
 .foot{background:#15172b;color:#cfd2e6;padding:28px 0;font-size:14px}
 .notice{position:fixed;left:16px;right:16px;bottom:16px;margin:0;background:#15172b;color:#fff;padding:14px 18px;border-radius:14px;font-size:14.5px;z-index:20}
+button.btn{font:inherit;cursor:pointer;background:none}
+
+/* PDF로 저장할 때 (인쇄) */
+@media print{
+  @page{size:A4;margin:14mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.cta,.notice,.foot{display:none!important}
+  section{padding:26px 0!important;break-inside:avoid-page}
+  .hero{padding-top:10px!important}
+  .hero-in{grid-template-columns:1fr 240px!important}
+  .art{min-height:260px!important}
+  .book,.lec,.award-list li,.act li{break-inside:avoid}
+  a{text-decoration:none;color:inherit}
+}

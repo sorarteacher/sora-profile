@@ -191,6 +191,9 @@ function render(basicRows, career, lectures) {
   $("nav").innerHTML = nav.map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join("");
 }
 
+// PDF 다운로드: 누르는 순간의 최신 내용 그대로 인쇄(PDF 저장)해요.
+$("pdfBtn").addEventListener("click", () => window.print());
+
 (async () => {
   try {
     const [b, c, l] = await Promise.all([load("basic"), load("career"), load("lectures")]);
