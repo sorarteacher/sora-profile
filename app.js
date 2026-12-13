@@ -58,6 +58,19 @@ const isFuture = s => {
 };
 const shortDate = s => { const t = tidyDate(s); return t.length > 4 && t.startsWith(yearOf(t)) ? t.slice(5) || t : t; };
 
+// 최신순 정렬: 시작 날짜가 최근인 것부터. 시작이 같으면 끝 연도가 최근인 것부터.
+const dateKey = s => {
+  const t = tidyDate(s);
+  const m = t.match(/(\d{4})(?:\.(\d{2}))?(?:\.(\d{2}))?/);
+  if (!m) return [0, 0];
+  const years = [...t.matchAll(/\d{4}/g)].map(x => +x[0]);
+  return [+m[1] * 10000 + (+(m[2] || 0)) * 100 + (+(m[3] || 0)), Math.max(...years)];
+};
+const newestFirst = rows => rows.sort((a, b) => {
+  const [ka, ya] = dateKey(a["날짜"]), [kb, yb] = dateKey(b["날짜"]);
+  return kb - ka || yb - ya;
+});
+
 function photoURL(v) {
   if (!v) return "";
   const m = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
@@ -85,7 +98,7 @@ function render(basicRows, career, lectures) {
     img.src = photo;
   }
 
-  // 경력을 분류별로 묶기 (시트에 적은 순서 그대로)
+  // 경력을 분류별로 묶고, 각 분류 안에서는 최신순으로 정렬
   const groups = new Map();
   career.forEach(r => {
     const k = (r["분류"] || "기타").trim();
@@ -93,8 +106,9 @@ function render(basicRows, career, lectures) {
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(r);
   });
+  groups.forEach(rows => newestFirst(rows));
   const books = groups.get(BOOK) || [], blurbs = groups.get(BLURB) || [], awards = groups.get(AWARD) || [];
-  const lecs = lectures.filter(r => r["강의"]);
+  const lecs = newestFirst(lectures.filter(r => r["강의"]));
 
   // 숫자 요약
   const stats = [[lecs.length, "주요 강의"], [books.length, BOOK], [awards.length, AWARD]].filter(s => s[0]);
