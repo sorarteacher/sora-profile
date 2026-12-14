@@ -185,3 +185,11 @@ button.btn{font:inherit;cursor:pointer;background:none}
 .art{z-index:1}
 #interests{display:grid;gap:9px}
 #interests li{border-radius:14px;padding:11px 16px;line-height:1.5}
+
+/* 이름·숫자 박스 축소 */
+.hero h1{font-size:clamp(42px,7vw,76px)}
+.stats{margin-top:22px;gap:9px}
+.stats li{padding:9px 15px 8px;min-width:82px;border-radius:14px}
+.stats b{font-size:25px}
+.stats span{font-size:12.5px}
+.cta{margin-top:24px}
