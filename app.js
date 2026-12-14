@@ -191,7 +191,7 @@ function render(basicRows, career, lectures) {
   if (mail) rows.push(`<div class="contact-row"><b>이메일</b>${mail.includes("@") ? `<a href="mailto:${esc(mail)}">${esc(mail)}</a>` : `<span>${esc(mail)}</span>`}</div>`);
   if (tel) rows.push(`<div class="contact-row"><b>전화</b><span>${esc(tel)}</span></div>`);
   if (insta) { const handle = insta.replace(/^@/, ""); rows.push(`<div class="contact-row"><b>인스타그램</b><a href="https://www.instagram.com/${esc(handle)}/" target="_blank" rel="noopener">@${esc(handle)}</a></div>`); }
-  if (kakao) rows.push(`<div class="contact-row"><b>카카오톡</b><button type="button" class="copy-id" data-copy="${esc(kakao)}">${esc(kakao)} <span class="ext">아이디 복사</span></button></div>`);
+  if (kakao) rows.push(isHttp(kakao) ? `<div class="contact-row"><b>카카오톡</b><a href="${esc(kakao)}" target="_blank" rel="noopener">오픈채팅으로 바로 대화하기 <span class="ext">↗</span></a></div>` : `<div class="contact-row"><b>카카오톡</b><button type="button" class="copy-id" data-copy="${esc(kakao)}">${esc(kakao)} <span class="ext">아이디 복사</span></button></div>`);
   if (link && isHttp(link)) rows.push(`<a class="btn ink" href="${esc(link)}" target="_blank" rel="noopener">섭외 신청서 작성하기</a>`);
   $("contactBox").innerHTML = rows.join("");
   document.querySelectorAll(".copy-id").forEach(b => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.innerHTML = b.dataset.copy + ' <span class="ext">복사됐어요 · 카톡에서 아이디 검색</span>'; } catch (e) {} }));
