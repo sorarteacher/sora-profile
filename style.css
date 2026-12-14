@@ -208,3 +208,5 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .book-no{white-space:nowrap}
 @media (max-width:899px){.art{min-height:300px}.arch{bottom:34px}}
 .cta .btn:last-child{grid-column:auto}
+.cta .btn{white-space:nowrap;font-size:15.5px;padding-left:8px;padding-right:8px}
+.cta .blog-btn{grid-column:1 / -1}
