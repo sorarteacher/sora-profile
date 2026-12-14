@@ -142,8 +142,10 @@ function render(basicRows, career, lectures) {
   if (books.length) {
     $("bookTitle").textContent = BOOK;
     const LINKS = [
-      ["미술 수업의 공식", "https://product.kyobobook.co.kr/detail/S000220342520"],
-      ["가이드북", "https://product.kyobobook.co.kr/detail/S000201311622"]
+      ["미술 수업의 공식", "https://product.kyobobook.co.kr/detail/S000220342520", "교보문고"],
+      ["가이드북", "https://product.kyobobook.co.kr/detail/S000201311622", "교보문고"],
+      ["트렌드", "https://class.changbiedu.com/creative/view/73/176", "창비교육"],
+      ["미술수업용어사전", "https://class.changbiedu.com/dictionary/2/13", "창비교육"]
     ];
     const rank = r => { const i = LINKS.findIndex(([k]) => r["내용"].includes(k)); return i < 0 ? LINKS.length : i; };
     const ordered = [...books].sort((a, b) => rank(a) - rank(b));
@@ -151,7 +153,7 @@ function render(basicRows, career, lectures) {
       const t = r["내용"], title = (t.split(/\s*[(（]/)[0] || t).replace(/[『』]/g, "").trim();
       const hit = LINKS.find(([k]) => title.includes(k));
       const name = hit
-        ? `<a href="${hit[1]}" target="_blank" rel="noopener">${esc(title)} <span class="ext">교보문고 ↗</span></a>`
+        ? `<a href="${hit[1]}" target="_blank" rel="noopener">${esc(title)} <span class="ext">${hit[2] || "교보문고"} ↗</span></a>`
         : esc(title);
       return `<li><span class="book-no">${i + 1}.</span><div><b>${name}</b><small>${esc(tidyDate(r["날짜"]))} · ${esc(t)}</small></div></li>`;
     }).join("");
