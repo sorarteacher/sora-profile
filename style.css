@@ -181,3 +181,5 @@ button.btn{font:inherit;cursor:pointer;background:none}
   .arch{left:19%;width:62%;bottom:14px}
   .collage{opacity:.9}
 }
+.hero-text{position:relative;z-index:2}
+.art{z-index:1}
