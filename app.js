@@ -83,7 +83,7 @@ function render(basicRows, career, lectures) {
   basicRows.forEach(r => { if (r["항목"]) B[r["항목"].trim()] = r["내용"] || ""; });
   const name = B["이름"] || "이름";
 
-  document.title = `${name} | 미술 교사 강사 프로필`;
+  document.title = "중등미술교사 최소라";
   $("name").textContent = name;
   $("markName").textContent = name;
   $("roles").innerHTML = split(B["직함"]).map(x => `<span>${esc(x)}</span>`).join("");
@@ -186,12 +186,13 @@ function render(basicRows, career, lectures) {
 
   // 섭외 문의
   $("contactNote").textContent = B["문의안내"] || "연수·강의 섭외는 아래 연락처로 문의해 주세요.";
-  const mail = B["이메일"], tel = B["전화"], link = B["신청링크"], insta = (B["인스타그램"] || "").trim(), kakao = (B["카카오톡"] || "").trim();
+  const mail = B["이메일"], tel = B["전화"], link = B["신청링크"], insta = (B["인스타그램"] || "").trim(), kakao = (B["카카오톡"] || "").trim(), blog = (B["블로그"] || "").trim();
   const rows = [];
   if (mail) rows.push(`<div class="contact-row"><b>이메일</b>${mail.includes("@") ? `<a href="mailto:${esc(mail)}">${esc(mail)}</a>` : `<span>${esc(mail)}</span>`}</div>`);
   if (tel) rows.push(`<div class="contact-row"><b>전화</b><span>${esc(tel)}</span></div>`);
   if (insta) { const handle = insta.replace(/^@/, ""); rows.push(`<div class="contact-row"><b>인스타그램</b><a href="https://www.instagram.com/${esc(handle)}/" target="_blank" rel="noopener">@${esc(handle)}</a></div>`); }
   if (kakao) rows.push(isHttp(kakao) ? `<div class="contact-row"><b>카카오톡</b><a href="${esc(kakao)}" target="_blank" rel="noopener">오픈채팅으로 바로 대화하기 <span class="ext">↗</span></a></div>` : `<div class="contact-row"><b>카카오톡</b><button type="button" class="copy-id" data-copy="${esc(kakao)}">${esc(kakao)} <span class="ext">아이디 복사</span></button></div>`);
+  if (blog && isHttp(blog)) rows.push(`<div class="contact-row"><b>블로그</b><a href="${esc(blog)}" target="_blank" rel="noopener">네이버 블로그 <span class="ext">↗</span></a></div>`);
   if (link && isHttp(link)) rows.push(`<a class="btn ink" href="${esc(link)}" target="_blank" rel="noopener">섭외 신청서 작성하기</a>`);
   $("contactBox").innerHTML = rows.join("");
   document.querySelectorAll(".copy-id").forEach(b => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.innerHTML = b.dataset.copy + ' <span class="ext">복사됐어요 · 카톡에서 아이디 검색</span>'; } catch (e) {} }));
