@@ -121,8 +121,8 @@ function render(basicRows, career, lectures) {
   $("interests").innerHTML = interests.map(x => `<li>${esc(x)}</li>`).join("");
   $("topics").innerHTML = topics.map(x => `<li>${esc(x)}</li>`).join("");
   $("interestBox").hidden = !interests.length;
-  $("topicBox").hidden = !topics.length;
-  $("about").hidden = !(B["소개"] || interests.length || topics.length);
+  $("topicBox").hidden = true;
+  $("about").hidden = !(B["소개"] || interests.length);
 
   // 강의 (연도별)
   if (lecs.length) {
