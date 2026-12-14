@@ -143,9 +143,9 @@ function render(basicRows, career, lectures) {
     $("bookTitle").textContent = BOOK;
     const LINKS = [
       ["미술수업의 공식", "https://product.kyobobook.co.kr/detail/S000220342520", "교보문고", "미술수업의 공식", "수업 준비는 줄이고 학생 참여는 높이는 미술수업의 공식, 씨마스21, 2026.06.22."],
-      ["교육과학사", "https://product.kyobobook.co.kr/detail/S000201311622", "교보문고", "한 권으로 끝내는 미술수업 가이드 북", "교육과학사, 2023.02.28.<br>현 3쇄 완판/ 4쇄 발행"],
-      ["트렌드", "https://class.changbiedu.com/creative/view/73/176", "창비교육"],
-      ["미술수업용어사전", "https://class.changbiedu.com/dictionary/2/13", "창비교육"]
+      ["교육과학사", "https://product.kyobobook.co.kr/detail/S000201311622", "교보문고", "한 권으로 끝내는 미술수업 가이드 북", "교육과학사, 2023.02.28. 현 3쇄 완판/ 4쇄 발행"],
+      ["트렌드", "https://class.changbiedu.com/creative/view/73/176", "창비교육", "미술 수행 평가 트렌드", ""],
+      ["미술수업용어사전", "https://class.changbiedu.com/dictionary/2/13", "창비교육", "미술수업용어사전", ""]
     ];
     const rank = r => { const i = LINKS.findIndex(([k]) => r["내용"].includes(k)); return i < 0 ? LINKS.length : i; };
     const ordered = [...books].sort((a, b) => rank(a) - rank(b));
@@ -155,7 +155,7 @@ function render(basicRows, career, lectures) {
       const name = hit
         ? `<a href="${hit[1]}" target="_blank" rel="noopener">${esc(hit[3] || title)} <span class="ext">${hit[2] || "교보문고"} ↗</span></a>`
         : esc(title);
-      return `<li><span class="book-no">${i + 1}.</span><div><b>${name}</b><small>${hit && hit[4] ? hit[4] : esc(tidyDate(r["날짜"])) + " · " + esc(t)}</small></div></li>`;
+      return `<li><span class="book-no">${i + 1}.</span><div><b>${name}</b>${hit && hit[4] !== undefined ? (hit[4] ? `<small>${hit[4]}</small>` : "") : `<small>${esc(tidyDate(r["날짜"]))} · ${esc(t)}</small>`}</div></li>`;
     }).join("");
     $("books").hidden = false;
   }

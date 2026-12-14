@@ -205,3 +205,4 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .cta .btn:last-child{grid-column:1 / -1}
 @media (min-width:900px){.cta{max-width:520px}}
 #interests li{border:1.5px solid #f2df9e}
+.book-no{white-space:nowrap}
