@@ -206,3 +206,4 @@ body{word-break:keep-all;overflow-wrap:break-word}
 @media (min-width:900px){.cta{max-width:520px}}
 #interests li{border:1.5px solid #f2df9e}
 .book-no{white-space:nowrap}
+@media (max-width:899px){.art{min-height:300px}.arch{bottom:34px}}
