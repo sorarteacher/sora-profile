@@ -6,7 +6,7 @@ const LOCAL = { basic: "data/basic.csv", career: "data/career.csv", lectures: "d
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const split = s => String(s || "").split(/\s*(?:\n|\/|·)\s*/).map(x => x.trim()).filter(Boolean);
+const split = s => String(s || "").split(/\s*(?:\/|·)\s*/).map(x => x.trim()).filter(Boolean);
 const isHttp = u => /^https?:\/\//i.test(u);
 
 // 따옴표·줄바꿈이 들어간 칸까지 읽는 CSV 해석기
@@ -118,8 +118,8 @@ function render(basicRows, career, lectures) {
   const interests = split(B["관심분야"]);
   const topics = [...new Set(lecs.map(r => (r["강의명"] || "").trim()).filter(Boolean))].slice(0, 6);
   $("intro").textContent = B["소개"] || "";
-  $("interests").innerHTML = interests.map(x => `<li>${esc(x)}</li>`).join("");
-  $("topics").innerHTML = topics.map(x => `<li>${esc(x)}</li>`).join("");
+  $("interests").innerHTML = interests.map(x => `<li>${esc(x).replace(/\n/g, "<br>")}</li>`).join("");
+  $("topics").innerHTML = topics.map(x => `<li>${esc(x).replace(/\n/g, "<br>")}</li>`).join("");
   $("interestBox").hidden = !interests.length;
   $("topicBox").hidden = true;
   $("about").hidden = !(B["소개"] || interests.length);

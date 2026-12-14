@@ -194,3 +194,4 @@ button.btn{font:inherit;cursor:pointer;background:none}
 .stats span{font-size:12.5px}
 .cta{margin-top:24px}
 .about p{font-size:16px;line-height:1.85}
+body{word-break:keep-all;overflow-wrap:break-word}
