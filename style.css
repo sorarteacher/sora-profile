@@ -196,3 +196,11 @@ button.btn{font:inherit;cursor:pointer;background:none}
 .about p{font-size:16px;line-height:1.85}
 body{word-break:keep-all;overflow-wrap:break-word}
 .copy-id{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0;text-align:left}
+
+/* 너비 균일 */
+.stats{display:flex}
+.stats li{flex:1 1 0;min-width:0;text-align:left}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px}
+.cta .btn{text-align:center;justify-content:center}
+.cta .btn:last-child{grid-column:1 / -1}
+@media (min-width:900px){.cta{max-width:520px}}
