@@ -118,6 +118,7 @@ section[hidden]{display:none}
 .act h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--dot,var(--coral));flex:none}
 .act li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
 .act li b{color:var(--soft);font-size:14px;font-weight:700;padding-top:1px}
+.act li span{white-space:pre-line}
 
 /* contact */
 .contact{background:#ffd9e2;color:#3a3550}
