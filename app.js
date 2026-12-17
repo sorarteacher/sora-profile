@@ -176,7 +176,7 @@ function render(basicRows, career, lectures) {
   // 그 밖의 분류 → 활동
   const dots = ["#f2a7bb", "#8fd0b8", "#f5cf8a", "#aebdf2", "#d3bdf2"];
   const rest = [...groups].filter(([k]) => ![BOOK, BLURB, AWARD].includes(k))
-    .sort(([a], [b]) => (a === "학력" ? -1 : b === "학력" ? 1 : 0));
+    .sort(([a], [b]) => { const rank = k => k === "학력" ? 0 : k === "경력" ? 1 : 2; return rank(a) - rank(b); });
   if (rest.length) {
     $("actGrid").innerHTML = rest.map(([k, rows], i) => `
       <div class="act" style="--dot:${dots[i % dots.length]}"><h3>${esc(k)}</h3><ul>${rows.map(r =>
