@@ -161,7 +161,12 @@ function render(basicRows, career, lectures) {
   }
   if (blurbs.length) {
     $("blurbTitle").textContent = BLURB;
-    $("blurbList").innerHTML = blurbs.map(r => `<li><b>${esc(tidyDate(r["날짜"]))}</b>${esc(r["내용"])}</li>`).join("");
+    const BLURB_LINKS = [["쫌 이상한 미술시간", "https://product.kyobobook.co.kr/detail/S000218858746", "교보문고"]];
+    $("blurbList").innerHTML = blurbs.map(r => {
+      const hit = BLURB_LINKS.find(([k]) => r["내용"].includes(k));
+      const text = hit ? `<span>${esc(r["내용"])} <a href="${hit[1]}" target="_blank" rel="noopener">${hit[2]} ↗</a></span>` : `<span>${esc(r["내용"])}</span>`;
+      return `<li><b>${esc(tidyDate(r["날짜"]))}</b>${text}</li>`;
+    }).join("");
     $("blurbs").hidden = false;
     $("books").hidden = false;
   }
