@@ -102,8 +102,8 @@ section[hidden]{display:none}
 .cover.web{background:transparent;color:#3a3550;border:0;box-shadow:none;padding:10px 4px;box-shadow:none;justify-content:center}
 .cover.web::before,.cover.web::after{display:none}
 .blurbs{margin-top:56px;padding-top:32px;border-top:1px solid rgba(58,53,80,.2)}
-.blurbs li{padding:10px 0;font-size:16px}
-.blurbs li b{color:#6a5aa8;margin-right:12px;font-family:var(--serif)}
+.blurbs li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:10px 0;font-size:16px}
+.blurbs li b{color:#6a5aa8;font-family:var(--serif)}
 
 /* awards */
 .awards{background:#fff0d6;color:#3a3550}
