@@ -81,7 +81,7 @@ section[hidden]{display:none}
 .lec .topic{display:inline-block;margin-top:8px;font-size:14.5px;font-weight:600;background:light-dark(#ffe9e9,#3a1f2a);color:light-dark(#c2607a,#ffb3b3);padding:5px 12px;border-radius:10px}
 @media(max-width:640px){
   .year{grid-template-columns:minmax(0,1fr);gap:8px}
-  .year-n{font-size:36px}
+  .year-n{font-size:32px}
   .lec{grid-template-columns:minmax(0,1fr);gap:2px}
 }
 
@@ -162,12 +162,12 @@ button.btn{font:inherit;cursor:pointer;background:none}
 
 /* 강의 카드 (예쁘게) */
 .lectures{background:#fffaf3}
-.year{border-top:0;padding:34px 0 6px}
+.year{border-top:0;padding:22px 0 4px}
 .year:last-child{border-bottom:0}
-.year>div:last-child{display:grid;gap:14px}
-.lec{display:block;background:#fff;border:1px solid #f3e7d7;border-left:5px solid #f2c4ce;border-radius:18px;padding:18px 20px;box-shadow:0 6px 18px rgba(194,140,90,.08)}
+.year>div:last-child{display:grid;gap:10px}
+.lec{display:block;background:#fff;border:1px solid #f3e7d7;border-left:5px solid #f2c4ce;border-radius:16px;padding:12px 16px;font-size:15px;line-height:1.4;box-shadow:0 6px 18px rgba(194,140,90,.08)}
 .lec time{display:block;margin-bottom:6px}
-.lec-line{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:baseline;margin:0;padding:5px 0;font-weight:600}
+.lec-line{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:baseline;margin:0;padding:3px 0;font-weight:600}
 .lec-line+.lec-line{border-top:1px dashed #f6ead9}
 .lec-label{min-width:0;margin:0;background:none;padding:0;border-radius:0;text-align:left;font-size:12px;letter-spacing:.06em;color:#b08bb0}
 .lectures{color:#3a3550}
