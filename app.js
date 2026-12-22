@@ -204,7 +204,7 @@ function render(basicRows, career, lectures) {
   if (false) $("contactBox").innerHTML = rows.join("") || `<div class="contact-row"><b>안내</b><span>섭외 문의 연락처는 준비 중이에요.</span></div>`;
 
   // 위쪽 메뉴
-  const nav = [["books", BOOK], ["awards", AWARD], ["acts", "교육활동"], ["lectures", "강의"], ["contact", "문의"]]
+  const nav = [["books", BOOK], ["awards", AWARD], ["acts", "이력"], ["lectures", "강의"], ["contact", "문의"]]
     .filter(([id]) => !$(id).hidden);
   $("nav").innerHTML = nav.map(([id, l]) => `<a href="#${id}">${esc(l)}</a>`).join("");
 }
