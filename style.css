@@ -47,7 +47,7 @@ section[hidden]{display:none}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,.scroll a:focus-visible,.mark:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.btn.yellow{background:#fff3c9;color:#3a3550;box-shadow:0 3px 0 rgba(58,53,80,.15)}
+.btn.yellow{border:2px solid rgba(58,53,80,.45);background:#fff3c9;color:#3a3550;box-shadow:0 3px 0 rgba(58,53,80,.15)}
 .btn.line{border:2px solid rgba(58,53,80,.45);color:#3a3550;background:rgba(255,255,255,.35)}
 .btn.ink{background:#6a5aa8;color:#fff}
 .art{position:relative;align-self:stretch;min-height:420px}
@@ -131,7 +131,7 @@ section[hidden]{display:none}
 
 .foot{background:#6a5aa8;color:#efeaff;padding:28px 0;font-size:14px}
 .notice{position:fixed;left:16px;right:16px;bottom:16px;margin:0;background:#6a5aa8;color:#fff;padding:14px 18px;border-radius:14px;font-size:14.5px;z-index:20}
-button.btn{font:inherit;cursor:pointer;background:none}
+button.btn{font:inherit;font-weight:700;cursor:pointer;background:none}
 
 /* PDF로 저장할 때 (인쇄) */
 @media print{
