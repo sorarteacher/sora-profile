@@ -152,8 +152,8 @@ button.btn{font:inherit;font-weight:700;cursor:pointer;background:none}
 .edu-list span{font-weight:700}
 .book-list{display:grid;gap:6px;max-width:760px}
 .book-list li{display:flex;gap:16px;align-items:baseline;padding:16px 18px;background:rgba(255,255,255,.5);border-radius:16px}
-.book-no{font-family:var(--serif);font-weight:800;font-size:20px;color:#6a5aa8}
-.book-list b{font-size:19px}
+.book-no{font-family:var(--serif);font-weight:800;font-size:16px;color:#6a5aa8}
+.book-list b{font-size:16px}
 .book-list b a{text-decoration:none;border-bottom:2px solid rgba(106,90,168,.4)}
 .book-list .ext{font-size:13px;font-weight:700;color:#6a5aa8;white-space:nowrap}
 .book-list small{display:block;margin-top:3px;color:var(--soft);font-size:14px}
